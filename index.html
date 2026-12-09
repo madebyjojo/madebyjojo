@@ -296,7 +296,7 @@ function applySettings(){
 }
 async function load(){
   try{
-    const [a,b]=await Promise.all([fetch('data/installningar.json').then(r=>r.json()),fetch('data/produkter.json').then(r=>r.json())]);
+    const [a,b]=await Promise.all([fetch('data/installningar.json?v='+Date.now()).then(r=>r.json()),fetch('data/produkter.json?v='+Date.now()).then(r=>r.json())]);
     S={...S,...a};P=Array.isArray(b.produkter)?b.produkter:[];
     applySettings();render();
   }catch(e){$('#list').innerHTML='<p class="state">Produkterna kunde inte laddas just nu. Ladda om sidan eller titta på Instagram.</p>';}
