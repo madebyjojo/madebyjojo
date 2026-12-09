@@ -3,13 +3,15 @@ backend:
   name: github
   repo: madebyjojo/madebyjojo
   branch: main
+  base_url: https://api.netlify.com
+  site_domain: madebyjojo.netlify.app
   commit_messages:
     update: "Uppdaterat {{slug}}"
 
 locale: sv
 site_url: https://madebyjojo.se
 display_url: https://madebyjojo.se
-logo_url: ""
+logo_url: /images/logo.svg
 
 media_folder: images/produkter
 public_folder: images/produkter
@@ -28,7 +30,7 @@ collections:
             label_singular: produkt
             widget: list
             add_to_top: true
-            summary: "{{fields.namn}} · {{fields.kategori}} · {{fields.pris}} kr"
+            summary: "{{fields.namn}} · {{fields.kategori}}"
             fields:
               - {name: namn, label: Namn, widget: string}
               - name: kategori
@@ -36,12 +38,13 @@ collections:
                 widget: select
                 options: [Väskor, Korgar, Fodral, Portmonnäer, Necessärer, Jul, Övrigt]
                 default: Övrigt
-              - {name: pris, label: "Pris (kr) – lämna tomt för \"Fråga om pris\"", widget: number, value_type: int, min: 0, required: false}
+              - {name: pris, label: "Pris (kr)", hint: "Visas på prislappen. Lämna tomt så står det Fråga på lappen.", widget: number, value_type: int, min: 0, required: false}
               - name: status
                 label: Status
                 widget: select
                 options: [Finns i lager, Görs på beställning, Slutsåld]
                 default: Görs på beställning
+                hint: "Görs på beställning visas bara på produkter utan pris. Slutsåld gör Beställ-knappen grå."
               - {name: beskrivning, label: "Beskrivning (en eller två meningar)", widget: text, required: false}
               - name: bilder
                 label: "Bilder (den första visas på kortet, dra för att ändra ordning)"
@@ -50,6 +53,13 @@ collections:
                 required: false
                 field: {name: bild, label: Bild, widget: image, choose_url: false}
               - {name: visa, label: Visa på sidan, widget: boolean, default: true}
+              - {name: farg, label: "Färg (från mobilappen)", widget: string, required: false}
+              - {name: material, label: "Material (från mobilappen)", widget: string, required: false}
+              - {name: extra, label: "Övrig beskrivning (från mobilappen)", widget: string, required: false}
+              - {name: hojd, label: "Höjd cm", widget: number, value_type: float, required: false}
+              - {name: bredd, label: "Bredd cm", widget: number, value_type: float, required: false}
+              - {name: langd, label: "Längd cm", widget: number, value_type: float, required: false}
+              - {name: diameter, label: "Diameter cm", widget: number, value_type: float, required: false}
 
       - name: installningar
         label: Texter och kontaktuppgifter
