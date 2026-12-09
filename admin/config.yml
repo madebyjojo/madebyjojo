@@ -1,0 +1,90 @@
+# Adminsida för madebyjojo.se (Decap CMS)
+backend:
+  name: github
+  repo: madebyjojo/madebyjojo
+  branch: main
+  commit_messages:
+    update: "Uppdaterat {{slug}}"
+
+locale: sv
+site_url: https://madebyjojo.se
+display_url: https://madebyjojo.se
+logo_url: ""
+
+media_folder: images/produkter
+public_folder: images/produkter
+
+collections:
+  - name: sidan
+    label: Sidan
+    editor: {preview: false}
+    files:
+      - name: produkter
+        label: Produkter
+        file: data/produkter.json
+        fields:
+          - name: produkter
+            label: Produkter
+            label_singular: produkt
+            widget: list
+            add_to_top: true
+            summary: "{{fields.namn}} · {{fields.kategori}} · {{fields.pris}} kr"
+            fields:
+              - {name: namn, label: Namn, widget: string}
+              - name: kategori
+                label: Kategori
+                widget: select
+                options: [Väskor, Korgar, Fodral, Portmonnäer, Necessärer, Jul, Övrigt]
+                default: Övrigt
+              - {name: pris, label: "Pris (kr) – lämna tomt för \"Fråga om pris\"", widget: number, value_type: int, min: 0, required: false}
+              - name: status
+                label: Status
+                widget: select
+                options: [Finns i lager, Görs på beställning, Slutsåld]
+                default: Görs på beställning
+              - {name: beskrivning, label: "Beskrivning (en eller två meningar)", widget: text, required: false}
+              - name: bilder
+                label: "Bilder (den första visas på kortet, dra för att ändra ordning)"
+                label_singular: bild
+                widget: list
+                required: false
+                field: {name: bild, label: Bild, widget: image, choose_url: false}
+              - {name: visa, label: Visa på sidan, widget: boolean, default: true}
+
+      - name: installningar
+        label: Texter och kontaktuppgifter
+        file: data/installningar.json
+        fields:
+          - {name: rubrik, label: Rubrik överst, widget: string}
+          - {name: ingress, label: Text under rubriken, widget: text}
+          - {name: leveranstid, label: Text om leveranstid, widget: text}
+          - {name: frakt, label: Fraktalternativ i beställningen, widget: string}
+          - {name: omMig, label: Om mig, widget: text}
+          - {name: handgjort, label: "Text om att allt är handgjort", widget: text}
+          - name: material
+            label: Material
+            label_singular: material
+            widget: list
+            summary: "{{fields.namn}}"
+            fields:
+              - {name: namn, label: Namn, widget: string}
+              - {name: text, label: Beskrivning, widget: text}
+          - {name: epost, label: E-post för beställningar, widget: string}
+          - {name: swish, label: "Swishnummer (bara siffror)", widget: string, pattern: ["^[0-9]{10}$", "Skriv tio siffror, t.ex. 0701234567"]}
+          - {name: instagram, label: Länk till Instagram, widget: string}
+          - name: kategorier
+            label: "Kategoriernas ordning på sidan"
+            widget: list
+            hint: "Bestämmer ordningen. Nya kategorier läggs också till i listan under Produkter (be om hjälp)."
+          - name: farger
+            label: Färgval i beställningen
+            widget: list
+          - name: marknader
+            label: Marknader
+            label_singular: marknad
+            widget: list
+            summary: "{{fields.namn}} – {{fields.tid}}"
+            fields:
+              - {name: namn, label: Namn, widget: string}
+              - {name: plats, label: Plats, widget: string, required: false}
+              - {name: tid, label: När, widget: string, required: false}

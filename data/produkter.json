@@ -1,0 +1,360 @@
+{
+  "produkter": [
+    {
+      "namn": "Twisted väska",
+      "kategori": "Väskor",
+      "pris": 530,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i smalt bandgarn. Vit och beige. Höjd 33 cm, bredd 25 cm, längd 34 cm.",
+      "bilder": [
+        "images/produkter/twisted-vaska-vit-beige.jpg",
+        "images/produkter/twisted-vaska-vit-beige-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Mönstrad väska med trähandtag",
+      "kategori": "Väskor",
+      "pris": 550,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i smalt bandgarn. Svart och vit. Höjd 27 cm, bredd 21 cm, längd 33 cm.",
+      "bilder": [
+        "images/produkter/monstrad-vaska-med-trahandtag-1.jpg",
+        "images/produkter/monstrad-vaska-med-trahandtag-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Stor mönstrad beach-väska",
+      "kategori": "Väskor",
+      "pris": 700,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i smalt bandgarn. Marinblå och vit. Höjd 35 cm, bredd 5 cm, längd 42 cm.",
+      "bilder": [
+        "images/produkter/stor-monstrad-beach-vaska-1.jpg",
+        "images/produkter/stor-monstrad-beach-vaska-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Stor beach-väska med african flower-rutor",
+      "kategori": "Väskor",
+      "pris": 650,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i smalt bandgarn. Chalk green och vit. Höjd 34 cm, längd 51 cm.",
+      "bilder": [
+        "images/produkter/stor-beach-vaska-med-african-flower-rutor-1.jpg",
+        "images/produkter/stor-beach-vaska-med-african-flower-rutor-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Nätkasse",
+      "kategori": "Väskor",
+      "pris": 400,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i braided rope-garn. Old rose. Höjd 33 cm, längd 32 cm.",
+      "bilder": [
+        "images/produkter/natkasse-1.jpg",
+        "images/produkter/natkasse-2.jpg",
+        "images/produkter/natkasse-3.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Rundad väska med tvinnat handtag",
+      "kategori": "Väskor",
+      "pris": 400,
+      "status": "Görs på beställning",
+      "beskrivning": "Med knapp. Virkad i ribbon-garn. Beige. Höjd 24 cm, längd 32 cm.",
+      "bilder": [
+        "images/produkter/rundad-vaska-med-tvinnat-handtag-1.jpg",
+        "images/produkter/rundad-vaska-med-tvinnat-handtag-2.jpg",
+        "images/produkter/rundad-vaska-med-tvinnat-handtag-3.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Mönstrad medium väska",
+      "kategori": "Väskor",
+      "pris": 350,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i smalt bandgarn. Senapsgul och ljusrosa. Höjd 26 cm, bredd 4 cm, längd 23 cm.",
+      "bilder": [
+        "images/produkter/monstrad-medium-vaska-1.jpg",
+        "images/produkter/monstrad-medium-vaska-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Handväska med knapp och axelband",
+      "kategori": "Väskor",
+      "pris": 350,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i smalt bandgarn, med innertyg. Svart. Höjd 15 cm, längd 26 cm.",
+      "bilder": [
+        "images/produkter/handvaska-med-knapp-och-axelband-1.jpg",
+        "images/produkter/handvaska-med-knapp-och-axelband-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Cross-body väska",
+      "kategori": "Väskor",
+      "pris": 300,
+      "status": "Görs på beställning",
+      "beskrivning": "Med dragkedja och innertyg. Virkad i smalt bandgarn. Marinblå. Höjd 15 cm, längd 30 cm.",
+      "bilder": [
+        "images/produkter/cross-body-vaska-1.jpg",
+        "images/produkter/cross-body-vaska-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Mobilväska",
+      "kategori": "Väskor",
+      "pris": 180,
+      "status": "Görs på beställning",
+      "beskrivning": "Liten väska med dragkedja och innertyg. Virkad i smalt bandgarn. Vit, gul och beige. Höjd 19 cm, längd 19 cm.",
+      "bilder": [
+        "images/produkter/mobilvaska-1.jpg",
+        "images/produkter/mobilvaska-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Twisted shoppingväska med läderhandtag",
+      "kategori": "Väskor",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Grön, vit och svart, med handtag i läder.",
+      "bilder": [
+        "images/produkter/twisted-shoppingvaska-med-laderhandtag-1.jpg",
+        "images/produkter/twisted-shoppingvaska-med-laderhandtag-2.jpg",
+        "images/produkter/twisted-shoppingvaska-med-laderhandtag-3.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Väska med trähandtag",
+      "kategori": "Väskor",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Tät maska i repgarn med runda trähandtag.",
+      "bilder": [
+        "images/produkter/vaska-med-trahandtag-1.jpg",
+        "images/produkter/vaska-med-trahandtag-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Axelväska i repgarn",
+      "kategori": "Väskor",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i 3 mm repgarn av polyester. Olivbrun med läderrem och flik.",
+      "bilder": [
+        "images/produkter/axelvaska-i-repgarn-1.jpg",
+        "images/produkter/axelvaska-i-repgarn-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Strandväska i koppar",
+      "kategori": "Väskor",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Luftig väska av virkade rutor.",
+      "bilder": [
+        "images/produkter/strandvaska-i-koppar-1.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Stor korg",
+      "kategori": "Korgar",
+      "pris": 400,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i medium bandgarn. Mörkgrön. Höjd 12 cm, diameter 23 cm.",
+      "bilder": [
+        "images/produkter/stor-korg-mork-gron-1.jpg",
+        "images/produkter/stor-korg-mork-gron-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Stor korg i braided rope",
+      "kategori": "Korgar",
+      "pris": 400,
+      "status": "Görs på beställning",
+      "beskrivning": "Old rose. Höjd 10 cm, diameter 25 cm.",
+      "bilder": [
+        "images/produkter/stor-korg-i-braided-rope-1.jpg",
+        "images/produkter/stor-korg-i-braided-rope-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Brödkorg med träbotten",
+      "kategori": "Korgar",
+      "pris": 380,
+      "status": "Görs på beställning",
+      "beskrivning": "Rektangulär, virkad i medium bandgarn. Vit. Höjd 9 cm, bredd 22 cm, längd 30 cm.",
+      "bilder": [
+        "images/produkter/brodkorg-med-trabotten-1.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Mellanstor korg med träbotten",
+      "kategori": "Korgar",
+      "pris": 380,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i bandgarn. Senapsgul. Höjd 10 cm, diameter 18 cm.",
+      "bilder": [
+        "images/produkter/mellanstor-korg-med-trabotten-1.jpg",
+        "images/produkter/mellanstor-korg-med-trabotten-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Mellanstor korg",
+      "kategori": "Korgar",
+      "pris": 380,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i bandgarn. Greige. Höjd 10 cm, diameter 23 cm.",
+      "bilder": [
+        "images/produkter/mellanstor-korg-1.jpg",
+        "images/produkter/mellanstor-korg-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Liten korg med lock",
+      "kategori": "Korgar",
+      "pris": 220,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad i smalt bandgarn. Vit och greige. Höjd 11 cm, diameter 20 cm.",
+      "bilder": [
+        "images/produkter/liten-korg-med-lock-1.jpg",
+        "images/produkter/liten-korg-med-lock-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Liten korg i braided rope",
+      "kategori": "Korgar",
+      "pris": 200,
+      "status": "Görs på beställning",
+      "beskrivning": "Chalk green. Höjd 10 cm, diameter 15 cm.",
+      "bilder": [
+        "images/produkter/liten-korg-i-braided-rope-1.jpg",
+        "images/produkter/liten-korg-i-braided-rope-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Rävkorg",
+      "kategori": "Korgar",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Förvaringskorg med öron och sovande ögon.",
+      "bilder": [
+        "images/produkter/ravkorg-1.jpg",
+        "images/produkter/ravkorg-2.jpg",
+        "images/produkter/ravkorg-3.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Katt-, kanin- och björnkorg",
+      "kategori": "Korgar",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Små djurkorgar med broderade ansikten.",
+      "bilder": [
+        "images/produkter/katt-kanin-och-bjornkorg-1.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Kaninkorg",
+      "kategori": "Korgar",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Påskkorg eller korg till barnrummet.",
+      "bilder": [
+        "images/produkter/kaninkorg-rosa-1.jpg",
+        "images/produkter/kaninkorg-rosa-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Korg med lock",
+      "kategori": "Korgar",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Rund korg med lock och ögla.",
+      "bilder": [
+        "images/produkter/korg-med-lock-beige-1.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Necessär",
+      "kategori": "Necessärer",
+      "pris": 200,
+      "status": "Görs på beställning",
+      "beskrivning": "Mellanstor, med dragkedja. Virkad i medium bandgarn. Vit. Höjd 12 cm, längd 31 cm.",
+      "bilder": [
+        "images/produkter/necessar-1.jpg",
+        "images/produkter/necessar-2.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Glasögonfodral",
+      "kategori": "Fodral",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Fodral till solglasögon eller vanliga glasögon, med läderflik.",
+      "bilder": [
+        "images/produkter/glasogonfodral-1.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Portmonnä med bygel",
+      "kategori": "Portmonnäer",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Små och stora bygelväskor, några med axelrem.",
+      "bilder": [
+        "images/produkter/portmonna-med-bygel-1.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Snögubbe",
+      "kategori": "Jul",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Virkad snögubbe med hög hatt och halsduk.",
+      "bilder": [
+        "images/produkter/snogubbe-1.jpg"
+      ],
+      "visa": true
+    },
+    {
+      "namn": "Tomtar och granar",
+      "kategori": "Jul",
+      "pris": null,
+      "status": "Görs på beställning",
+      "beskrivning": "Tomtar, snögubbar och granar i olika storlekar.",
+      "bilder": [
+        "images/produkter/tomtar-och-granar-1.jpg"
+      ],
+      "visa": true
+    }
+  ]
+}

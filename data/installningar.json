@@ -1,0 +1,64 @@
+{
+  "epost": "madebyjojo.butik@gmail.com",
+  "swish": "0702434200",
+  "instagram": "https://www.instagram.com/made_by_jojo1/",
+  "rubrik": "Virkat för hand, en maska i taget",
+  "ingress": "Väskor, korgar och små saker i mjukt bandgarn. Virkade för hand, för att användas länge.",
+  "leveranstid": "Det mesta görs på beställning i den färg du vill ha. Leveranstid brukar vara 1–2 veckor.",
+  "frakt": "Skickas med post (från 69 kr)",
+  "omMig": "Hej, jag heter Johanna. Det som började som ett sätt att varva ner har blivit korgar till hallen, väskor till stranden och glasögonfodral till vänner. Jag jobbar mest med bandgarn och rep i naturliga färger, och varje sak får mitt vävda namnband.",
+  "kategorier": [
+    "Väskor",
+    "Korgar",
+    "Fodral",
+    "Portmonnäer",
+    "Necessärer",
+    "Jul",
+    "Övrigt"
+  ],
+  "farger": [
+    "Som på bilden",
+    "Natur/beige",
+    "Kakao",
+    "Terrakotta",
+    "Oliv",
+    "Gammelrosa",
+    "Svart"
+  ],
+  "marknader": [
+    {
+      "namn": "Julmarknaden på Gunnebo",
+      "plats": "Mölndal",
+      "tid": "Slutet av november"
+    },
+    {
+      "namn": "Julmarknad i Kvarnbyn",
+      "plats": "Mölndal",
+      "tid": "Slutet av november"
+    },
+    {
+      "namn": "Vårmarknad i Mölndals Kvarnby",
+      "plats": "Mölndal",
+      "tid": "April"
+    }
+  ],
+  "handgjort": "Allt på sidan är virkat för hand av Johanna själv, från första maskan till det fastsydda namnbandet. Inget är inköpt eller tillverkat av någon annan, och varje sak blir därför lite unik.",
+  "material": [
+    {
+      "namn": "Bandgarn",
+      "text": "Smalt och medium bandgarn, mjukt men tåligt. Används till de flesta väskor och korgar."
+    },
+    {
+      "namn": "Braided rope och ribbon-garn",
+      "text": "Flätat och platt garn som ger fasta, formstabila korgar och nätkassar."
+    },
+    {
+      "namn": "Repgarn i polyester",
+      "text": "3 mm rep som ger en tät, lite blank yta och tål väta bra."
+    },
+    {
+      "namn": "Detaljer",
+      "text": "Bottnar och handtag i trä, handtag och remmar i läder, byglar i metall samt dragkedjor och innertyg i vissa väskor."
+    }
+  ]
+}
