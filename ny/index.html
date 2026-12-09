@@ -75,6 +75,28 @@ input:focus,textarea:focus{outline:2px solid var(--accent2);border-color:var(--a
 .msg.ok{background:#e4e8d6;color:var(--ok)}
 .login{text-align:center;padding-top:8vh}
 .login svg{width:120px;height:120px}
+.cat{display:flex;align-items:baseline;gap:8px;font-size:19px;margin:18px 2px 8px;color:var(--kanel)}
+.cat small{font:700 13px "Nunito Sans",sans-serif;color:var(--soft)}
+.list .it{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.list .it img{pointer-events:none;-webkit-user-drag:none}
+.list .it.chosen{box-shadow:0 10px 28px rgba(60,40,25,.28);transform:scale(1.02)}
+.list .it.ghost{opacity:.35}
+.tip{font-size:14px;color:var(--soft);margin:0 2px 4px}
+#pub .msg{display:flex;gap:8px;align-items:center}
+#pub .msg.wait{background:#efe5d4;color:var(--ink)}
+.ordbar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(60,40,25,.12)}
+.ordbar[hidden]{display:none}
+.ordbar .inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.sheet{position:fixed;inset:0;z-index:15;background:rgba(40,28,20,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .box{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet .hd{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+.sheet .hd img,.sheet .hd .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--cream)}
+.sheet .hd b{display:block;font-size:17px;line-height:1.25}
+.sheet .hd small{color:var(--soft);font-size:14px}
+.sheet .acts button{display:block;width:100%;text-align:left;border:none;background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:8px;font-weight:700;font-size:17px;cursor:pointer}
+.sheet .acts button.red{color:var(--err)}
+.sheet .acts button.cancel{background:none;text-align:center;color:var(--soft)}
 .del{border:none;background:none;color:var(--err);font-weight:700;padding:14px 0;width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -95,6 +117,8 @@ input:focus,textarea:focus{outline:2px solid var(--accent2);border-color:var(--a
   <section class="screen" id="scrHome" hidden>
     <button class="big dark" id="btnNew" style="min-height:76px;font-size:20px;margin-bottom:18px">📷&nbsp; Ny produkt</button>
     <input type="search" id="q" placeholder="Sök bland produkterna" aria-label="Sök" style="margin-bottom:12px">
+    <div id="pub"></div>
+    <p class="tip" id="tip" hidden>Tips: håll fingret på en produkt för att flytta den eller dölja, markera som slutsåld och ta bort.</p>
     <div class="list" id="list"><p class="hint">Hämtar produkter…</p></div>
   </section>
 
@@ -156,8 +180,13 @@ input:focus,textarea:focus{outline:2px solid var(--accent2);border-color:var(--a
 
 <div class="overlay" id="ov" hidden><div class="spin" id="ovSpin"></div><h2 id="ovT">Lägger upp…</h2><p class="hint" id="ovP"></p><button class="big dark" id="ovBtn" hidden style="max-width:320px">Tillbaka till listan</button></div>
 
+<div class="ordbar" id="ordBar" hidden><div class="inner"><button class="big ghost" id="ordUndo">Ångra</button><button class="big dark" id="ordSave">Spara ny ordning</button></div></div>
+<div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="hd" id="shHd"></div><div class="acts" id="shActs"></div></div></div>
+
+<script src="../js/sortable.min.js"></script>
 <script>
 (()=>{
+const RAW='https://raw.githubusercontent.com/madebyjojo/madebyjojo/main/';
 const REPO='madebyjojo/madebyjojo', BR='main', DATA='data/produkter.json', IMGDIR='images/produkter/';
 const CATS=['Väskor','Korgar','Fodral','Portmonnäer','Necessärer','Jul','Övrigt'];
 const NOUN={'Väskor':'Väska','Korgar':'Korg','Fodral':'Fodral','Portmonnäer':'Portmonnä','Necessärer':'Necessär','Jul':'Julpynt','Övrigt':'Virkad sak'};
@@ -168,6 +197,7 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const slug=t=>String(t).toLowerCase().replace(/[åä]/g,'a').replace(/ö/g,'o').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'produkt';
+let sortables=[],orderDirty=false,chooseAt=0,dragged=false,pubTimer=null;
 let showAllCols=false,token=null, products=[], edIdx=-1, photos=[], titleTouched=false, colorTouched=false, st={};
 
 // ---------- inloggning ----------
@@ -177,7 +207,7 @@ function loadToken(){
   return null;
 }
 function login(){
-  const host=/^(localhost|127\.)/.test(location.hostname)?'madebyjojo.netlify.app':location.hostname;
+  const host='madebyjojo.netlify.app';
   const w=window.open(`https://api.netlify.com/auth?provider=github&site_id=${host}&scope=repo`,'jojo-auth','width=600,height=700');
   if(!w){flash('Tillåt popup-fönster för sidan och försök igen.','err');return;}
   const onMsg=e=>{
@@ -257,7 +287,7 @@ async function addFiles(files){
   renderPhotos();updateTitle();refresh();
 }
 function renderPhotos(){
-  $('#thumbs').innerHTML=photos.map((p,i)=>`<div class="th${i===0?' main':''}"><img src="${esc(p.url)}" alt="Bild ${i+1}"><button class="x" data-x="${i}" aria-label="Ta bort bild">×</button>${i>0?`<button class="first" data-f="${i}">Gör första</button>`:''}</div>`).join('');
+  $('#thumbs').innerHTML=photos.map((p,i)=>`<div class="th${i===0?' main':''}"><img src="${esc(p.url)}"${p.isNew?'':` data-p="${esc(p.path)}"`} alt="Bild ${i+1}"><button class="x" data-x="${i}" aria-label="Ta bort bild">×</button>${i>0?`<button class="first" data-f="${i}">Gör första</button>`:''}</div>`).join('');
   $('#details').hidden=!photos.length&&edIdx<0;
   $('#photoHint').textContent=photos.length?'Den första bilden visas på sidan. Lägg till fler eller tryck “Gör första”.':'Den första bilden visas på sidan. Ta gärna 2–3 från olika håll.';
 }
@@ -286,7 +316,7 @@ function refresh(){
   $('#pvT').textContent=$('#fTitle').value.trim()||'(rubrik)';
   $('#pvP').textContent=price?price+' kr':'Fråga om pris';
   $('#pvD').textContent=compose()||'—';
-  $('#pvImg').src=photos[0]?photos[0].url:'';
+  {const im=$('#pvImg'),f=photos[0];im.removeAttribute('data-f');im.dataset.p=f&&!f.isNew?f.path:'';im.src=f?f.url:'';}
   $('#btnSave').disabled=!photos.length||!$('#fTitle').value.trim();
 }
 function openEditor(i){
@@ -338,7 +368,7 @@ async function save(){
       if(isNew)list.unshift(p);
       else{const j=list.findIndex(x=>x.namn===oldName);if(j>=0)list[j]=p;else list.unshift(p);}
     },newImgs,del,(isNew?'Ny produkt: ':'Ändrat: ')+p.namn);
-    ovDone(isNew?'Upplagd!':'Sparat!','Syns på madebyjojo.se om 1–2 minuter.');
+    ovDone(isNew?'Upplagd!':'Sparat!','Syns på madebyjojo.se om ungefär en minut.');watchPublish();
   }catch(e){ovHide();flash('Det gick inte att spara: '+e.message,'err');}
 }
 async function remove(){
@@ -346,20 +376,101 @@ async function remove(){
   if(!confirmBox('Ta bort “'+old.namn+'” från sidan? Det går inte att ångra här.'))return;
   const del=(old.bilder||[]).map(s=>s.replace(/^\//,'')).filter(s=>s.startsWith(IMGDIR));
   ovShow('Tar bort…');
-  try{products=await commit(list=>{const j=list.findIndex(x=>x.namn===old.namn);if(j>=0)list.splice(j,1);},[],del,'Borttagen: '+old.namn);ovDone('Borttagen','Försvinner från sidan om 1–2 minuter.');}
+  try{products=await commit(list=>{const j=list.findIndex(x=>x.namn===old.namn);if(j>=0)list.splice(j,1);},[],del,'Borttagen: '+old.namn);ovDone('Borttagen','Försvinner från sidan om ungefär en minut.');watchPublish();}
   catch(e){ovHide();flash('Det gick inte att ta bort: '+e.message,'err');}
 }
 function confirmBox(t){try{return window.confirm(t);}catch(e){return true;}}
 
 // ---------- lista ----------
+const pth=src=>String(src||'').replace(/^\//,'');
+const imgTag=(src,cls)=>src?`<img src="../${esc(pth(src))}" data-p="${esc(pth(src))}" alt="" loading="lazy"${cls?` class="${cls}"`:''}>`:'<span class="ph"></span>';
+function itemHtml(p,i){return `<button class="it${p.visa===false?' off':''}" data-i="${i}">${imgTag((p.bilder||[])[0])}<span><b>${esc(p.namn)}</b><small>${esc(p.kategori||'')}${p.status==='Slutsåld'?'<span class="tag">Slutsåld</span>':''}${p.visa===false?'<span class="tag">Dold</span>':''}</small></span><span class="pr">${p.pris!=null&&p.pris!==''?esc(p.pris)+' kr':'Fråga'}</span></button>`;}
+function catOrder(){const o=[...CATS];for(const p of products)if(p.kategori&&!o.includes(p.kategori))o.push(p.kategori);return o;}
 function renderList(){
+  for(const so of sortables)so.destroy();sortables=[];setDirty(false);
   const q=$('#q').value.trim().toLowerCase();
-  const rows=products.map((p,i)=>({p,i})).filter(o=>!q||(o.p.namn+' '+o.p.kategori).toLowerCase().includes(q));
-  $('#list').innerHTML=rows.length?rows.map(({p,i})=>{const im=(p.bilder||[])[0];return `<button class="it${p.visa===false?' off':''}" data-i="${i}">${im?`<img src="../${esc(im.replace(/^\//,''))}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span><b>${esc(p.namn)}</b><small>${esc(p.kategori||'')}${p.status==='Slutsåld'?'<span class="tag">Slutsåld</span>':''}${p.visa===false?'<span class="tag">Dold</span>':''}</small></span><span class="pr">${p.pris!=null&&p.pris!==''?esc(p.pris)+' kr':'Fråga'}</span></button>`;}).join(''):'<p class="hint">Inga produkter hittades.</p>';
+  if(q){
+    const rows=products.map((p,i)=>({p,i})).filter(o=>(o.p.namn+' '+o.p.kategori).toLowerCase().includes(q));
+    $('#list').innerHTML=rows.length?rows.map(o=>itemHtml(o.p,o.i)).join(''):'<p class="hint">Inga produkter hittades.</p>';
+    $('#tip').hidden=true;return;
+  }
+  const groups=catOrder().map(c=>({c,rows:products.map((p,i)=>({p,i})).filter(o=>(o.p.kategori||'Övrigt')===c)})).filter(g=>g.rows.length);
+  $('#list').innerHTML=groups.length?groups.map(g=>`<h3 class="cat">${esc(g.c)} <small>${g.rows.length} st</small></h3><div class="grp" data-cat="${esc(g.c)}">${g.rows.map(o=>itemHtml(o.p,o.i)).join('')}</div>`).join(''):'<p class="hint">Inga produkter ännu.</p>';
+  $('#tip').hidden=!groups.length;
+  if(!window.Sortable)return;
+  for(const el of $$('#list .grp'))sortables.push(Sortable.create(el,{
+    delay:350,delayOnTouchOnly:false,touchStartThreshold:6,animation:160,
+    chosenClass:'chosen',ghostClass:'ghost',forceFallback:true,fallbackTolerance:4,
+    scroll:true,scrollSensitivity:90,scrollSpeed:14,bubbleScroll:true,
+    onChoose:()=>{chooseAt=Date.now();dragged=false;try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}},
+    onStart:()=>{dragged=true;},
+    onUnchoose:e=>{if(!dragged){const i=+e.item.dataset.i;setTimeout(()=>openSheet(i),0);}},
+    onEnd:e=>{if(e.oldIndex!==e.newIndex)setDirty(true);}
+  }));
+}
+function setDirty(v){orderDirty=v;$('#ordBar').hidden=!v;}
+function arrange(list,wanted){
+  // wanted: {kategori:[namn,…]} – fyller kategorins platser i listan i önskad ordning
+  const out=list.slice();
+  for(const c of Object.keys(wanted)){
+    const pos=[],items=[];
+    list.forEach((p,j)=>{if((p.kategori||'Övrigt')===c){pos.push(j);items.push(p);}});
+    const rank=n=>{const k=wanted[c].indexOf(n);return k<0?-1:k;};
+    items.sort((a,b)=>rank(a.namn)-rank(b.namn));
+    pos.forEach((j,k)=>{out[j]=items[k];});
+  }
+  list.splice(0,list.length,...out);
+}
+async function quick(mutate,msg,busy){
+  ovShow(busy||'Sparar…');
+  try{products=await commit(mutate,[],[],msg);ovHide();renderList();flash('Sparat.');watchPublish();}
+  catch(e){ovHide();flash('Det gick inte att spara: '+e.message,'err');}
+}
+async function saveOrder(){
+  const wanted={};
+  for(const g of $$('#list .grp'))wanted[g.dataset.cat]=[...g.querySelectorAll('[data-i]')].map(b=>products[+b.dataset.i].namn);
+  await quick(list=>arrange(list,wanted),'Ny ordning på produkterna','Sparar ordningen…');
+}
+function moveEnd(i,top){
+  const p=products[i],c=p.kategori||'Övrigt';
+  const names=products.filter(x=>(x.kategori||'Övrigt')===c&&x.namn!==p.namn).map(x=>x.namn);
+  if(top)names.unshift(p.namn);else names.push(p.namn);
+  quick(list=>arrange(list,{[c]:names}),(top?'Överst: ':'Nederst: ')+p.namn);
+}
+function setField(i,k,v,msg){const n=products[i].namn;quick(list=>{const x=list.find(y=>y.namn===n);if(x)x[k]=v;},msg+': '+n);}
+function openSheet(i){
+  const p=products[i];if(!p)return;
+  const sold=p.status==='Slutsåld',hidden=p.visa===false;
+  $('#shHd').innerHTML=`${imgTag((p.bilder||[])[0])}<span><b id="shT">${esc(p.namn)}</b><small>${esc(p.kategori||'')} · ${p.pris!=null&&p.pris!==''?esc(p.pris)+' kr':'Fråga om pris'}</small></span>`;
+  const acts=[['edit','Ändra produkten'],['top','Flytta överst i '+(p.kategori||'kategorin')],['bottom','Flytta nederst'],
+    ['vis',hidden?'Visa på sidan igen':'Dölj på sidan'],['sold',sold?'Finns i lager igen':'Markera som slutsåld'],['del','Ta bort','red'],['x','Avbryt','cancel']];
+  $('#shActs').innerHTML=acts.map(a=>`<button type="button" data-a="${a[0]}"${a[2]?` class="${a[2]}"`:''}>${esc(a[1])}</button>`).join('');
+  $('#shActs').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;closeSheet();const a=b.dataset.a;
+    if(a==='edit')openEditor(i);
+    else if(a==='top')moveEnd(i,true);
+    else if(a==='bottom')moveEnd(i,false);
+    else if(a==='vis')setField(i,'visa',hidden,hidden?'Visas igen':'Dold');
+    else if(a==='sold')setField(i,'status',sold?'Finns i lager':'Slutsåld',sold?'I lager igen':'Slutsåld');
+    else if(a==='del'){edIdx=i;remove();}
+  };
+  $('#sheet').hidden=false;
+}
+function closeSheet(){$('#sheet').hidden=true;}
+function setPub(kind,text){$('#pub').innerHTML=kind?`<div class="msg ${kind}">${kind==='wait'?'<span class="spin" style="width:18px;height:18px;border-width:3px"></span>':''}<span>${esc(text)}</span></div>`:'';}
+function watchPublish(){
+  clearTimeout(pubTimer);const want=JSON.stringify(products),t0=Date.now();
+  setPub('wait','Publiceras på madebyjojo.se…');
+  const tick=async()=>{
+    try{const d=await fetch('../'+DATA+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+      if(JSON.stringify(d.produkter||[])===want){setPub('ok','✓ Nu syns det på madebyjojo.se');pubTimer=setTimeout(()=>setPub(),10000);return;}}catch(e){}
+    if(Date.now()-t0>8*60e3){setPub('err','Allt är sparat, men sidan har inte uppdaterats än. Titta igen om en stund.');return;}
+    pubTimer=setTimeout(tick,8000);
+  };
+  pubTimer=setTimeout(tick,12000);
 }
 
 // ---------- vyer ----------
-function show(id){for(const s of $$('.screen'))s.hidden=s.id!==id;$('#bar').hidden=id!=='scrEdit';$('#hdrBack').hidden=id!=='scrEdit';$('#hdrOut').hidden=id!=='scrHome';}
+function show(id){for(const s of $$('.screen'))s.hidden=s.id!==id;$('#bar').hidden=id!=='scrEdit';$('#hdrBack').hidden=id!=='scrEdit';$('#hdrOut').hidden=id!=='scrHome';if(id!=='scrHome')$('#ordBar').hidden=true;}
 function flash(t,k){$('#flash').innerHTML=`<div class="msg ${k||'ok'}">${esc(t)}</div>`;window.scrollTo(0,0);setTimeout(()=>{$('#flash').innerHTML='';},7000);}
 function ovShow(t,p){$('#ov').hidden=false;$('#ovSpin').hidden=false;$('#ovT').textContent=t;$('#ovP').textContent=p||'';$('#ovBtn').hidden=true;}
 function ovHide(){$('#ov').hidden=true;}
@@ -374,9 +485,13 @@ async function start(){
 // ---------- händelser ----------
 $('#btnLogin').onclick=login; $('#hdrOut').onclick=logout;
 $('#hdrBack').onclick=()=>{if(photos.some(p=>p.isNew)&&!confirmBox('Lämna utan att spara?'))return;show('scrHome');renderList();};
-$('#btnNew').onclick=()=>openEditor(-1);
-$('#list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openEditor(+b.dataset.i);};
-$('#q').oninput=renderList;
+$('#btnNew').onclick=()=>{if(orderDirty&&!confirmBox('Släppa den nya ordningen utan att spara?'))return;openEditor(-1);};
+$('#list').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(Date.now()-chooseAt<1500){chooseAt=0;return;}if(orderDirty){flash('Spara eller ångra den nya ordningen först.','err');return;}openEditor(+b.dataset.i);};
+$('#ordSave').onclick=saveOrder;$('#ordUndo').onclick=()=>renderList();
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.dataset.p&&!im.dataset.f){im.dataset.f='1';im.src=RAW+im.dataset.p;}},true);
+$('#q').oninput=()=>{if(orderDirty)return;renderList();};
 $('#btnCam').onclick=()=>$('#fCam').click(); $('#btnPick').onclick=()=>$('#fPick').click();
 $('#fCam').onchange=e=>{addFiles([...e.target.files]);e.target.value='';};
 $('#fPick').onchange=e=>{addFiles([...e.target.files]);e.target.value='';};
