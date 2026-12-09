@@ -47,13 +47,14 @@
       "namn": "Stor mönstrad beach-väska",
       "kategori": "Väskor",
       "pris": 700,
-      "status": "Görs på beställning",
+      "status": "Finns i lager",
       "beskrivning": "Virkad i smalt bandgarn. Marinblå och vit. Höjd 35 cm, bredd 5 cm, längd 42 cm.",
       "bilder": [
         "images/produkter/stor-monstrad-beach-vaska-1.jpg",
         "images/produkter/stor-monstrad-beach-vaska-2.jpg"
       ],
-      "visa": true
+      "visa": true,
+      "extra": "Virkad i smalt bandgarn. Marinblå och vit. Höjd 35 cm, bredd 5 cm, längd 42 cm."
     },
     {
       "namn": "Stor beach-väska med african flower-rutor",
