@@ -35,13 +35,14 @@
       "namn": "Mönstrad väska med trähandtag",
       "kategori": "Väskor",
       "pris": 550,
-      "status": "Görs på beställning",
+      "status": "Finns i lager",
       "beskrivning": "Virkad i smalt bandgarn. Svart och vit. Höjd 27 cm, bredd 21 cm, längd 33 cm.",
       "bilder": [
         "images/produkter/monstrad-vaska-med-trahandtag-1.jpg",
         "images/produkter/monstrad-vaska-med-trahandtag-2.jpg"
       ],
-      "visa": true
+      "visa": true,
+      "extra": "Virkad i smalt bandgarn. Svart och vit. Höjd 27 cm, bredd 21 cm, längd 33 cm."
     },
     {
       "namn": "Stor mönstrad beach-väska",
