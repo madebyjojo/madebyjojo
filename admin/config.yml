@@ -98,3 +98,4 @@ collections:
               - {name: namn, label: Namn, widget: string}
               - {name: plats, label: Plats, widget: string, required: false}
               - {name: tid, label: När, widget: string, required: false}
+              - {name: bild, label: "Bild (affisch eller foto)", widget: image, required: false, choose_url: false}

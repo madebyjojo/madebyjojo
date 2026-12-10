@@ -29,17 +29,20 @@
     {
       "namn": "Julmarknaden på Gunnebo",
       "plats": "Mölndal",
-      "tid": "Slutet av november"
+      "tid": "Slutet av november",
+      "bild": "images/produkter/affisch-gunnebo-julmarknad.jpg"
     },
     {
       "namn": "Julmarknad i Kvarnbyn",
       "plats": "Mölndal",
-      "tid": "Slutet av november"
+      "tid": "Slutet av november",
+      "bild": "images/produkter/affisch-kvarnbyn-julmarknad.jpg"
     },
     {
       "namn": "Vårmarknad i Mölndals Kvarnby",
       "plats": "Mölndal",
-      "tid": "April"
+      "tid": "April",
+      "bild": "images/produkter/affisch-kvarnbyn-varmarknad.jpg"
     }
   ],
   "handgjort": "Allt på sidan är virkat för hand av Johanna själv, från första maskan till det fastsydda namnbandet. Inget är inköpt eller tillverkat av någon annan, och varje sak blir därför lite unik.",
