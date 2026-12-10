@@ -1,24 +1,6 @@
 {
   "produkter": [
     {
-      "namn": "Korg i vitt",
-      "kategori": "Korgar",
-      "pris": 200,
-      "status": "Finns i lager",
-      "beskrivning": "Rund. Virkad i medium bandgarn. Vit. Höjd 10 cm, diameter 18 cm.",
-      "visa": true,
-      "farg": "vit",
-      "material": "medium bandgarn",
-      "extra": "Rund",
-      "hojd": 10,
-      "diameter": 18,
-      "bilder": [
-        "images/produkter/korg-i-vitt-mxgmyhcg-1.jpg",
-        "images/produkter/korg-i-vitt-mxgmyhcg-2.jpg",
-        "images/produkter/korg-i-vitt-mxgmyhcg-3.jpg"
-      ]
-    },
-    {
       "namn": "Twisted väska",
       "kategori": "Väskor",
       "pris": 530,
