@@ -32,19 +32,6 @@
       "extra": "Virkad i smalt bandgarn. Vit och beige. Höjd 33 cm, bredd 25 cm, längd 34 cm."
     },
     {
-      "namn": "Mönstrad väska med trähandtag",
-      "kategori": "Väskor",
-      "pris": 550,
-      "status": "Finns i lager",
-      "beskrivning": "Virkad i smalt bandgarn. Svart och vit. Höjd 27 cm, bredd 21 cm, längd 33 cm.",
-      "bilder": [
-        "images/produkter/monstrad-vaska-med-trahandtag-1.jpg",
-        "images/produkter/monstrad-vaska-med-trahandtag-2.jpg"
-      ],
-      "visa": true,
-      "extra": "Virkad i smalt bandgarn. Svart och vit. Höjd 27 cm, bredd 21 cm, längd 33 cm."
-    },
-    {
       "namn": "Stor mönstrad beach-väska",
       "kategori": "Väskor",
       "pris": 700,
@@ -81,6 +68,19 @@
         "images/produkter/natkasse-3.jpg"
       ],
       "visa": true
+    },
+    {
+      "namn": "Mönstrad väska med trähandtag",
+      "kategori": "Väskor",
+      "pris": 550,
+      "status": "Finns i lager",
+      "beskrivning": "Virkad i smalt bandgarn. Svart och vit. Höjd 27 cm, bredd 21 cm, längd 33 cm.",
+      "bilder": [
+        "images/produkter/monstrad-vaska-med-trahandtag-1.jpg",
+        "images/produkter/monstrad-vaska-med-trahandtag-2.jpg"
+      ],
+      "visa": true,
+      "extra": "Virkad i smalt bandgarn. Svart och vit. Höjd 27 cm, bredd 21 cm, längd 33 cm."
     },
     {
       "namn": "Rundad väska med tvinnat handtag",
