@@ -6,7 +6,7 @@
 <link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <title>Made by JoJo</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Handvirkade väskor, korgar och småsaker av Johanna. Beställ via mejl och betala med Swish.">
+<meta name="description" content="Handvirkade väskor, korgar och småsaker av Johanna. Beställ direkt på sidan och betala med Swish.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -138,6 +138,9 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 4px}
 input,select,textarea{width:100%;font:16px "Nunito Sans",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 textarea{min-height:70px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sendmsg{margin:12px 0 0;padding:10px 14px;border-radius:12px;font-size:15px;background:#eef3e6;color:#3f5a2a}
+.sendmsg.err{background:#fbebeb;color:#8a2c2c}
+.sendmsg a{color:inherit;font-weight:700}
 .pay{display:none;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;margin-top:18px;padding:16px;border-radius:14px;background:var(--cream)}
 .pay.on{display:grid}
 #qr{background:#fff;padding:8px;border-radius:8px;width:150px;height:150px}
@@ -188,10 +191,10 @@ textarea{min-height:70px;resize:vertical}
 
 <section class="band" id="bestall" style="background:var(--oat)"><div class="wrap">
   <h2>Så beställer du</h2>
-  <p class="sub">Ingen kundvagn, bara ett vänligt mejl. Jag svarar oftast inom ett par dagar.</p>
+  <p class="sub">Ingen kundvagn, bara ett kort formulär. Jag svarar oftast inom ett par dagar.</p>
   <div class="steps">
     <div class="step"><h3>Välj</h3><p>Tryck på "Beställ" vid den sak du vill ha och fyll i färg och adress.</p></div>
-    <div class="step"><h3>Skicka</h3><p>Ett färdigt mejl öppnas. Skicka det som det är eller lägg till önskemål.</p></div>
+    <div class="step"><h3>Skicka</h3><p>Fyll i namn, e-post och leverans och tryck Skicka. Beställningen kommer direkt till mig.</p></div>
     <div class="step"><h3>Bekräftelse</h3><p>Jag svarar med totalpris inklusive frakt och när saken är klar.</p></div>
     <div class="step"><h3>Swisha</h3><p>Betala med Swish. I mobilen öppnar en knapp appen direkt, på datorn skannar du QR-koden. Sedan skickar jag paketet.</p></div>
   </div>
@@ -230,9 +233,14 @@ textarea{min-height:70px;resize:vertical}
   <label for="fColor">Färg</label><select id="fColor"></select>
   <label for="fMsg">Meddelande</label><input id="fMsg" placeholder="Storlek, namn eller andra önskemål">
   <div class="two">
-    <div><label for="fName">Namn</label><input id="fName" autocomplete="name"></div>
+    <div><label for="fName">Namn *</label><input id="fName" autocomplete="name" required></div>
     <div><label for="fQty">Antal</label><input id="fQty" type="number" min="1" value="1"></div>
   </div>
+  <div class="two">
+    <div><label for="fEmail">Din e-post *</label><input id="fEmail" type="email" autocomplete="email" inputmode="email" required></div>
+    <div><label for="fPhone">Telefon (frivilligt)</label><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel"></div>
+  </div>
+  <input type="checkbox" id="fBot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <label for="fShip">Leverans</label><select id="fShip"></select>
   <label for="fAddr">Adress (om det ska skickas)</label><textarea id="fAddr" autocomplete="street-address"></textarea>
   <div class="pay" id="pay"><div id="qrBox"><div id="qr"></div></div><div class="payinfo"><strong>Betala när jag bekräftat</strong>
@@ -241,8 +249,8 @@ textarea{min-height:70px;resize:vertical}
     <dl class="paylist" id="payList"><dt>Swishnummer</dt><dd><span class="swishTxt"></span><button type="button" class="cp" data-cp="nr">Kopiera</button></dd><dt>Belopp</dt><dd><span id="payAmt"></span><button type="button" class="cp" data-cp="amt">Kopiera</button></dd><dt>Meddelande</dt><dd><span id="payMsg"></span><button type="button" class="cp" data-cp="msg">Kopiera</button></dd></dl>
     <button type="button" class="linkbtn" id="qrToggle" hidden>Visa QR-kod för att swisha från en annan telefon</button>
   </div></div>
-  <div class="btns"><button class="btn" type="button" id="send">Öppna mejlet</button><button class="btn ghost" value="close">Stäng</button></div>
-  <p class="small" id="mailHint" hidden>Om inget mejl öppnades: skicka uppgifterna till <span class="mailTxt"></span>.</p>
+  <div class="btns"><button class="btn" type="button" id="send">Skicka beställning</button><button class="btn ghost" value="close">Stäng</button></div>
+  <p class="sendmsg" id="sendMsg" role="status" aria-live="polite" hidden></p>
 </form></dialog>
 
 <dialog id="lb" aria-label="Bilder">
@@ -377,7 +385,7 @@ function drawQR(){
 function openOrder(p){
   cur=p;$('#dTitle').textContent=p?'Beställ: '+p.namn:'Egen förfrågan';
   $('#dPrice').textContent=p?(hasPrice(p)?p.pris+' kr per styck, frakt tillkommer':'Pris på förfrågan. Skriv vad du önskar så återkommer jag med pris.'):'Beskriv vad du önskar så återkommer jag med pris.';
-  $('#mailHint').hidden=true;$('#pay').classList.toggle('on',!!p&&hasPrice(p));payView();drawQR();
+  $('#sendMsg').hidden=true;$('#send').disabled=false;$('#send').textContent=p?'Skicka beställning':'Skicka förfrågan';$('#pay').classList.toggle('on',!!p&&hasPrice(p));payView();drawQR();
   if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
 }
 $('#fQty').addEventListener('input',drawQR);
@@ -419,12 +427,30 @@ $('#lbClose').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gGo(gIdx()+1);}if(e.key==='ArrowLeft'){e.preventDefault();gGo(gIdx()-1);}});
 $('#lbOrder').addEventListener('click',()=>{const p=P[gi];lb.close();openOrder(p);});
-$('#send').addEventListener('click',()=>{
+const W3F_KEY='e16b47a8-95d0-43c0-a676-ebc8c1d714ff';
+function sendMsg(html,err){const m=$('#sendMsg');m.innerHTML=html;m.classList.toggle('err',!!err);m.hidden=false;m.scrollIntoView({block:'nearest',behavior:'smooth'});}
+$('#send').addEventListener('click',async()=>{
   const v=id=>$(id).value.trim();
+  if($('#fBot').checked)return;
+  if(!v('#fName')){$('#fName').focus();sendMsg('Skriv ditt namn så vet jag vem beställningen är från.',true);return;}
+  if(!$('#fEmail').checkValidity()||!v('#fEmail')){$('#fEmail').focus();sendMsg('Skriv din e-postadress så att jag kan svara dig.',true);return;}
+  if($('#fShip').selectedIndex===0&&!v('#fAddr')){$('#fAddr').focus();sendMsg('Skriv adressen dit paketet ska skickas, eller välj hämtning.',true);return;}
   const subj=cur?'Beställning: '+cur.namn:'Förfrågan från hemsidan';
-  const body=[cur?`Produkt: ${cur.namn} (${priceTxt(cur)})`:'Önskemål:',`Antal: ${v('#fQty')||1}`,`Färg: ${v('#fColor')}`,`Meddelande: ${v('#fMsg')}`,`Namn: ${v('#fName')}`,`Leverans: ${v('#fShip')}`,`Adress: ${v('#fAddr')}`].join('\n');
-  location.href='mailto:'+S.epost+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-  $('#mailHint').hidden=false;
+  const data={access_key:W3F_KEY,subject:subj,from_name:'madebyjojo.se',replyto:v('#fEmail'),
+    'Produkt':cur?cur.namn+' ('+priceTxt(cur)+')':'Egen förfrågan','Antal':v('#fQty')||'1','Färg':v('#fColor'),'Meddelande':v('#fMsg'),
+    'Namn':v('#fName'),'E-post':v('#fEmail'),'Telefon':v('#fPhone'),'Leverans':v('#fShip'),'Adress':v('#fAddr'),
+    'Att swisha':cur&&hasPrice(cur)?payAmt()+' kr + ev. frakt':'-'};
+  const b=$('#send');b.disabled=true;b.textContent='Skickar…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success===false)throw new Error(j.message||('HTTP '+r.status));
+    b.textContent='Skickat ✓';
+    sendMsg('Tack! '+(cur?'Beställningen':'Förfrågan')+' är skickad. Jag svarar till <b>'+esc(v('#fEmail'))+'</b> så snart jag kan'+(cur&&hasPrice(cur)?', och då kan du swisha.':'.'));
+  }catch(e){
+    b.disabled=false;b.textContent=cur?'Skicka beställning':'Skicka förfrågan';
+    sendMsg('Det gick inte att skicka just nu. Försök igen om en stund, eller mejla till <a href="mailto:'+esc(S.epost)+'?subject='+encodeURIComponent(subj)+'">'+esc(S.epost)+'</a>.',true);
+  }
 });
 load();
 }
